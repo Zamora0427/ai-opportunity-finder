@@ -1,0 +1,55 @@
+const {test} = require('node:test');
+const assert = require('node:assert/strict');
+const {cases,examples,scout,research,train,qualify,session} = require('./finder');
+const list = qualify(cases,100);
+const a = list[0];
+test('one entry per requisition, including one deliberate repeat',()=>{
+  assert.equal(scout(cases).length,8);
+  assert.deepEqual(qualify([...cases].reverse(),100),list);
+});
+test('conflicting duplicates need verification',()=>{
+  const [conflict] = scout([a,{...a,base:200}]);
+  assert.equal(research(conflict,100),'Source unknown');
+});
+test('closed, unknown pay and unavailable sources stay out of the shortlist',()=>{
+  for (const [id,status] of [['R18','Closed'],['R14','Source unknown'],['R03','Pay unknown'],['R19','On site']]) {
+    assert.equal(list.find(j=>j.id===id).status,status);
+  }
+  assert.equal(research({...a,remote:null},100),'Location unknown');
+});
+test('hard filters override relevance, including an exact pay boundary',()=>{
+  assert.equal(research(a,a.base),'Eligible');
+  assert.equal(research(a,a.base+1),'Below floor');
+  assert.ok(qualify(cases,160).every(x=>x.status!=='Shortlist'));
+});
+test('the model can explain its score and ignores unseen tokens',()=>{
+  const model=train(examples);
+  assert.equal(model('xyz').score,50);
+  assert.deepEqual(model('CRM xyz'),model('crm'));
+  assert.ok(model('sql workflow').score>model('office sales').score);
+  assert.ok(model('sales').weights[0].weight<0);
+});
+test('blocked jobs cannot spend',()=>{
+  const run=session();
+  assert.throws(()=>run.draft(list.find(j=>j.status==='Pay unknown')));
+  assert.equal(run.left,3);
+});
+test('one credit per unique eligible draft, with a hard limit',()=>{
+  const run=session(1);
+  assert.equal(a.status,'Shortlist');
+  assert.equal(list[1].status,'Shortlist');
+  assert.equal(run.draft(a),run.draft(a));
+  assert.equal(run.left,0);
+  assert.throws(()=>run.draft(list[1]),/No credits/);
+  assert.throws(()=>session(-1));
+});
+test('archive retains a copy without contacting an employer',()=>{
+  const run=session();
+  run.draft(a);
+  run.save(a);
+  run.save(a);
+  assert.equal(run.saved().length,1);
+  assert.ok(Object.isFrozen(run.saved()[0]));
+  assert.equal(run.saved()[0].prompt, run.preview(a.id));
+  assert.equal(session().saved().length,0);
+});

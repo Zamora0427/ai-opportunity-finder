@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>AI Opportunity Finder · Anthony Zamora</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="orbit.js"></script>
+  <script defer src="finder.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<header>
+  <canvas aria-hidden="true"></canvas>
+  <div class="brand"><b>AZ<span>.</span></b> Anthony Zamora <span class="discipline"> / &nbsp; Marketing Technology</span></div>
+  <h1>AI Opportunity Finder</h1>
+  <p>Inspect a local classifier, check the evidence and decide which roles deserve a closer look.</p>
+</header>
+<main>
+  <div class="bar">
+    <label>Remote roles · base floor <select id="floor"><option value="100">$100k</option><option value="130">$130k</option><option value="150">$150k</option></select></label>
+    <label><input type="checkbox" id="only"> Shortlist only</label>
+    <span id="balance" class="push mono gold"></span><button id="reset">Reset</button>
+  </div>
+  <div class="split">
+    <section>
+      <div class="entry"><h2>Role review</h2><output id="count"></output></div>
+      <div class="list" id="queue"></div>
+    </section>
+    <aside>
+      <div aria-live="polite" id="evidence"></div>
+      <div class="group space"><button class="primary" id="draft">Prepare prompt</button><button id="save">Save role</button></div>
+      <p id="prompt" class="small space" role="status"></p>
+      <h3 class="rule">Session archive</h3><div id="archive" class="small space"></div>
+      <details><summary>What does the score mean?</summary><p>A local naive Bayes model compares role keywords with eight labeled examples. The score measures text affinity, not hiring odds. A score of 60 plus every eligibility check puts a role on the shortlist. The draft step uses a local template and one fictional credit per unique role. No applications are sent.</p></details>
+    </aside>
+  </div>
+</main>
+<footer><span>Fictional records · Runs locally in your browser</span><a href="https://agency.zamoramarketing.com/marketing-portfolio" rel="noreferrer">Explore the portfolio ↗</a></footer>
+</body>
+</html>
