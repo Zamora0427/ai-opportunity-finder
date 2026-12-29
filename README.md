@@ -50,6 +50,6 @@ The suite checks duplicates, disagreements, unavailable sources, pay thresholds,
 
 ## Project notes
 
-Anthony Zamora selected the use case and project direction. OpenAI Codex assisted with implementation, fictional data, tests and documentation. All records and outcomes are illustrative. No customer data, employer code or production configuration is included.
+Inspired by real-world opportunity research and qualification challenges, including uncertain salary information, duplicate listings and evidence-based review. All records and outcomes are illustrative. No customer data, employer code or production configuration is included.
 
 [Anthony Zamora’s portfolio](https://agency.zamoramarketing.com/marketing-portfolio#work) · [GitHub profile](https://github.com/Zamora0427)
