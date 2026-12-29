@@ -1,12 +1,14 @@
 # AI Opportunity Finder
 
-An integration role scores 88, above an analyst role at 82. The analyst still makes the shortlist first. Inspect **Glint Works** to see how missing salary evidence overrides a model score.
+At the default $100k floor, **Moon Relay** (R03) scores 88 for Integration Engineer. Its missing base salary leaves it at **Pay unknown**. **Cedar Circuit** (R07) scores 82 and makes the shortlist at $125k. **Glint Works** (R20) lists $145k but scores 46, so it shows **Low affinity**.
 
 **[Download the playbook](https://github.com/Zamora0427/ai-opportunity-finder/archive/refs/heads/main.zip)** · Extract the ZIP and open `index.html` in a modern browser. No sign-in, server or API keys.
 
 ![A shortlist of fictional opportunities and an explanation of how the local classifier scores the selected role](preview.jpg)
 
 ## Reusable playbook: verify and qualify opportunities
+
+The runnable example reviews fictional jobs. The worksheet also describes how to adapt the rules to business inquiries. That adaptation would need its own data, eligibility checks and tests.
 
 **Use this when:** A team wastes time on stale or duplicated job postings, unverified freelance requests, or high-scoring opportunities that fail mandatory criteria.
 
@@ -103,7 +105,7 @@ Each bar is a token’s log likelihood ratio with add-one smoothing and equal cl
 
 ## Verification
 
-Run [eight tests](finder.test.js) with Node.js 22 or later. No dependency installation is needed.
+Run the [automated tests](finder.test.js) with Node.js 22 or later. No dependency installation is needed.
 
 ```sh
 node --test

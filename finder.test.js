@@ -3,6 +3,31 @@ const assert = require('node:assert/strict');
 const {cases,examples,scout,research,train,qualify,session} = require('./finder');
 const list = qualify(cases,100);
 const a = list[0];
+test('guide examples agree with the default queue and rendered evidence',()=>{
+  const read = name => require('node:fs').readFileSync(require('node:path').join(__dirname,name),'utf8');
+  const intro = read('README.md').split(/\r?\n/)[2];
+  const fields = {floor:{value:'100'},only:{checked:false}};
+  const document = {getElementById:id=>fields[id] ??= {querySelector:()=>({focus(){}})}};
+  require('node:vm').runInNewContext(read('app.js'),{
+    Finder:require('./finder'),document,matchMedia:()=>({matches:false})
+  });
+  for (const [id,company,base,score,status] of [
+    ['R03','Moon Relay',null,88,'Pay unknown'],
+    ['R07','Cedar Circuit',125,82,'Shortlist'],
+    ['R20','Glint Works',145,46,'Low affinity']
+  ]) {
+    const job=list.find(row=>row.id===id);
+    assert.deepEqual([job.company,job.base,job.score,job.status],[company,base,score,status]);
+    const example=intro.split('**'+company+'**')[1].split(/\*\*(?:Cedar Circuit|Glint Works)\*\*/)[0];
+    const pay=base===null?'Pay unknown':'$'+base+'k';
+    for (const value of [id,score,pay,status]) assert.ok(example.toLowerCase().includes(String(value).toLowerCase()));
+    assert.ok(fields.queue.innerHTML.includes(company+' · '+pay));
+    fields.queue.onclick({target:{closest:()=>({dataset:{id}})}});
+    const html=fields.evidence.innerHTML;
+    for(const value of [company,job.title,id+' · '+score+'/100',status]) assert.ok(html.includes(value));
+    assert.equal(fields.draft.disabled,status!=='Shortlist');
+  }
+});
 test('one entry per requisition, including one deliberate repeat',()=>{
   assert.equal(scout(cases).length,8);
   assert.deepEqual(qualify([...cases].reverse(),100),list);
