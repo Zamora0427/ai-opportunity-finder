@@ -2,9 +2,72 @@
 
 An integration role scores 88, above an analyst role at 82. The analyst still makes the shortlist first. Inspect **Glint Works** to see how missing salary evidence overrides a model score.
 
-**[Download the project](https://github.com/Zamora0427/ai-opportunity-finder/archive/refs/heads/main.zip)** · Extract the ZIP and open `index.html` in a modern browser. No sign-in, server or API keys.
+**[Download the playbook](https://github.com/Zamora0427/ai-opportunity-finder/archive/refs/heads/main.zip)** · Extract the ZIP and open `index.html` in a modern browser. No sign-in, server or API keys.
 
 ![A shortlist of fictional opportunities and an explanation of how the local classifier scores the selected role](preview.jpg)
+
+## Reusable playbook: verify and qualify opportunities
+
+**Use this when:** A team wastes time on stale or duplicated job postings, unverified freelance requests, or high-scoring opportunities that fail mandatory criteria.
+
+**Starting point:** [finder.js](finder.js) demonstrates source consolidation, qualification, scoring and human review. [finder.test.js](finder.test.js) supplies test cases. Its local classifier is a teaching model, not a validated hiring or sales predictor.
+
+### Implementation worksheet
+
+| Decision | Example starting point |
+| --- | --- |
+| Opportunity type | Employment, contract, or inbound business inquiry |
+| Verified source | Employer career site, official ATS, or authorized first-party business listing |
+| Freshness | Published and confirmed-open timestamps; deduplicated requisition ID |
+| Eligibility | Location, availability, salary/rate, duration, requirements and client fit |
+| Review | Unknown or conflicting information → hold; human approval before contact |
+| Evidence | Official URL, date checked, facts, unknowns, reasons, review status |
+
+### Implementation workflow
+
+1. Define separate employment and contract filters. Record evidence requirements and disqualifiers before choosing a scoring method.
+2. Ingest only permitted sources; confirm each opportunity on the first-party site or authorized system. Canonicalize IDs, deduplicate and keep the check date.
+3. Apply mandatory eligibility rules before ranking. Document unknowns and avoid unvalidated score claims. Include a review queue.
+4. Produce a shortlist with evidence and draft preparation questions. Keep applications, outreach and client communication behind separate human review.
+5. Validate against a manually labeled sample and measure source freshness, duplicates, false positives and missing information. Establish a refresh and archival policy.
+
+### Sample implementation prompt
+
+Copy the prompt into your preferred coding assistant with the downloaded example. This text is not an API-connected feature.
+
+```text
+Help me build an opportunity qualification workflow for [job search,
+freelance work or business opportunities]. I want fewer stale,
+duplicate and poorly matched listings, not automatic submissions.
+
+Use finder.js and finder.test.js as the offline reference.
+Start in planning mode. Define the first-party sources, permitted
+access methods, freshness window, exact eligibility rules,
+compensation thresholds and missing-data policy for each opportunity
+type. Confirm live source status from primary evidence where authorized.
+
+Build a normalized record and deduplication strategy, evidence-backed
+eligibility checks, explainable ranking, a review queue and a
+shortlist dashboard. Keep confirmed facts, inferences and unknowns
+separate. A high score cannot override a failed or unknown mandatory
+criterion. Use synthetic data to test closed, duplicate, conflicting,
+unknown-pay and unreachable-source scenarios.
+
+Show how to validate against manually reviewed examples, track
+accuracy and source health, and revise the rules. Create reusable
+draft questions for shortlisted opportunities; require explicit
+human approval of documents and answers before submissions or contact.
+Do not scrape restricted sources, send outreach, apply for jobs or
+make paid calls without separate authorization.
+```
+
+### Acceptance checklist
+
+- Each shortlisted opportunity has a first-party URL and check timestamp.
+- Missing or conflicting mandatory evidence remains on hold.
+- Stale or duplicate entries cannot distort the shortlist.
+- Model scores never replace documented eligibility criteria.
+- No applications or outbound messages are sent by the example.
 
 ## Try the decision process
 
@@ -24,7 +87,7 @@ flowchart LR
 
 ## What actually runs
 
-Five local functions share one set of [invented records](finder.js). This standalone teaching project has no connection to a live job search.
+Five local functions share one set of [invented records](finder.js). This standalone example has no connection to a live job search.
 
 | Step | Decision |
 | --- | --- |
@@ -48,7 +111,7 @@ node --test
 
 The suite checks duplicates, disagreements, unavailable sources, pay thresholds, model behavior, blocked requests, credit limits and archive isolation. The model trains in the browser. The prompt is deterministic. No AI service, paid calls, live listings, applications or messages are involved.
 
-## Project notes
+## Example scope
 
 Inspired by real-world opportunity research and qualification challenges, including uncertain salary information, duplicate listings and evidence-based review. All records and outcomes are illustrative. No customer data, employer code or production configuration is included.
 
