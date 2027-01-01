@@ -4,9 +4,57 @@ At the default $100k floor, **Moon Relay** (R03) scores 88 for Integration Engin
 
 **[Download the playbook](https://github.com/Zamora0427/ai-opportunity-finder/archive/refs/heads/main.zip)** · Extract the ZIP and open `index.html` in a modern browser. No sign-in, server or API keys.
 
-![A shortlist of fictional opportunities and an explanation of how the local classifier scores the selected role](preview.jpg)
+## Try it in two minutes
+
+1. Select **Moon Relay**. Its score of 88 cannot fill the missing salary. Open **Research** and set its base to **$120k**. The shortlist grows from two roles to three. The score stays at 88.
+2. Open **Scout**. Change the second Cedar Circuit record to **Conflicting copy · $95k**. Nine inputs still yield eight roles, but R07 leaves the shortlist. Switch back to the matching copy to restore it.
+3. Open **Qualification** and inspect all six examples. Raise **Min score** from 60 to 70. The stock clerk drops out along with a relevant data analyst. Reset to restore the original queue.
+
+![Cedar Circuit qualifies at 82. Moon Relay scores 88 but is missing salary evidence. Change evidence opens the research controls.](review.jpg)
+
+### Decide where to spend one credit
+
+1. Select **Copper Atlas**, choose **Prepare prompt**, then **Save role**. Open **Archive** to inspect the saved evidence and prompt.
+2. Select **Cedar Circuit**. The fictional credit is spent. Open **Draft** to inspect usage or increase the limit to two. Choose **Hold** to block a new prompt even with credit available.
+3. Change the **Base floor** to **$150k** and enable **Shortlist only**. An empty queue is valid. The archived snapshot still shows the old floor. Reset or reload clears all decisions, activity and simulated spend.
+
+![The default minimum of 60 yields four correct labels, a missed campaign planner and a false positive for a stock clerk.](evaluation.jpg)
+
+### How to read the evaluation
+
+At 60, two of the three predicted matches are relevant (precision) and two of three labeled matches are found (recall). At 70, precision rises to 100% and recall falls to 33%. With no predicted matches, precision is undefined. These six invented cases illustrate the tradeoff. They cannot establish real-world accuracy.
+
+## How it works
+
+```mermaid
+flowchart LR
+  S[Scout] --> R[Research]
+  R --> Q[Qualification]
+  Q -->|Eligible| D[Draft prompt]
+  Q -->|Review first| H[Human review]
+  D --> H
+  H --> A[Session archive]
+  T[Six labeled examples] --> E[Evaluate score threshold]
+  Q --> E
+```
+
+Five local steps share a set of [invented records](finder.js). Select a step to inspect it. Activity shows the last 24 events in this tab.
+
+| Step | What to inspect |
+| --- | --- |
+| Scout | Merge identical IDs. Hold conflicting copies for review. |
+| Research | Try different salaries, work locations and source states. An unavailable source remains unknown. |
+| Qualification | Require an open role, remote eligibility, the chosen base floor and a minimum affinity score (60 by default). Compare predictions with six independent topic labels. |
+| Draft | Generate an interview question from the strongest positive terms. Each unique eligible ID costs one simulated credit. Changing the budget cannot erase spent credits. |
+| Archive | Save an evidence snapshot or place a human hold. Releasing a hold still requires every underlying check to pass. |
+
+The browser trains a multinomial naive Bayes classifier on eight short labeled examples. Each bar is a word’s log likelihood ratio with add-one smoothing and equal priors. Positive terms favor the target class. Unseen tokens contribute zero. The index rounds `50 + 50 × tanh(sum / 5)`. It measures text affinity, with no estimate of hiring odds.
 
 ## Reusable playbook: verify and qualify opportunities
+
+<details>
+<summary>Implementation worksheet, sample prompt and acceptance checks</summary>
+
 
 The runnable example reviews fictional jobs. The worksheet also describes how to adapt the rules to business inquiries. That adaptation would need its own data, eligibility checks and tests.
 
@@ -63,7 +111,7 @@ Do not scrape restricted sources, send outreach, apply for jobs or
 make paid calls without separate authorization.
 ```
 
-### Acceptance checklist
+### Acceptance checklist for a future live implementation
 
 - Each shortlisted opportunity has a first-party URL and check timestamp.
 - Missing or conflicting mandatory evidence remains on hold.
@@ -71,37 +119,7 @@ make paid calls without separate authorization.
 - Model scores never replace documented eligibility criteria.
 - No applications or outbound messages are sent by the example.
 
-## Try the decision process
-
-1. Open **Copper Atlas**, prepare an interview prompt and save the role. The archive holds a copy in memory.
-2. Open **Cedar Circuit**. The single fictional draft credit is spent. Reviewing another role still works.
-3. Turn on **Shortlist only** and raise the floor to $150k. The empty state is a valid outcome. Reset starts a new session.
-
-```mermaid
-flowchart LR
-  S[Scout] --> R[Research]
-  R --> Q[Qualification]
-  Q -->|Eligible| D[Draft prompt]
-  Q -->|Review first| H[Human review]
-  D --> H
-  H --> A[Session archive]
-```
-
-## What actually runs
-
-Five local functions share one set of [invented records](finder.js). This standalone example has no connection to a live job search.
-
-| Step | Decision |
-| --- | --- |
-| Scout | Merge repeated IDs. Flag conflicting copies. |
-| Research | Inspect fixture values for source status, remote eligibility and base pay. An offline source stays unknown. |
-| Qualification | Train a multinomial naive Bayes classifier on eight short labeled examples. Rank by affinity, but require open status, confirmed remote work, the selected base floor and a score of at least 60. |
-| Draft | Use positive terms in a fixed question template. Each unique eligible prompt consumes one simulated credit. |
-| Archive | Record the reviewed evidence locally until reset or reload. |
-
-### Reading the explanation
-
-Each bar is a token’s log likelihood ratio with add-one smoothing and equal class priors. Positive terms favor the target class. Unseen tokens contribute zero. The index rounds `50 + 50 × tanh(sum / 5)`. It is a teaching scale with a tiny constructed dataset. It has no validated predictive accuracy.
+</details>
 
 ## Verification
 
@@ -111,7 +129,7 @@ Run the [automated tests](finder.test.js) with Node.js 22 or later. No dependenc
 node --test
 ```
 
-The suite checks duplicates, disagreements, unavailable sources, pay thresholds, model behavior, blocked requests, credit limits and archive isolation. The model trains in the browser. The prompt is deterministic. No AI service, paid calls, live listings, applications or messages are involved.
+The suite checks the guide examples, scenario controls, eligibility, scores, evaluation, credit accounting, human holds and archive snapshots. The prompt uses a fixed template. The demo makes no network requests, calls no AI service, sends no applications or messages and stores nothing after reload. Source states are simulated. It does not check real URLs, posting dates or live vacancies.
 
 ## Example scope
 
