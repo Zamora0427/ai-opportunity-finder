@@ -7,6 +7,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <title>AI Opportunity Finder · Anthony Zamora</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="tour.css">
   <script defer src="orbit.js"></script>
   <script defer src="finder.js"></script>
   <script defer src="app.js"></script>
@@ -19,6 +20,14 @@
   <p>Why does a score of 82 qualify when 88 falls short? Check the evidence.</p>
 </header>
 <main>
+  <details class="az-guide">
+    <summary><span>Quick tour</span><span>Why does 82 beat 88?</span></summary>
+    <ol>
+      <li><a href="#queue">1. Compare the evidence</a>Select Moon Relay. A score of 88 leaves it out because the base salary is missing. Cedar Circuit qualifies at 82.</li>
+      <li><a href="#research">2. Supply one fact</a>Choose Research and set the fictional base to $120k. Moon Relay now qualifies with the same score.</li>
+      <li><a href="#roles">3. Check the shortlist</a>Three roles qualify instead of two. Reset to see the original evidence again.</li>
+    </ol>
+  </details>
   <div class="flowhead"><span>Inspect a step</span><span class="local">Offline · Fictional data</span></div>
   <nav id="steps" aria-label="Five steps from listing to review">
     <button id="scout" aria-expanded="false" aria-controls="scan"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg><span>Scout<small id="scans"></small></span></button>

@@ -2,6 +2,10 @@
 
 At the default $100k floor, **Moon Relay** (R03) scores 88 for Integration Engineer. Its missing base salary leaves it at **Pay unknown**. **Cedar Circuit** (R07) scores 82 and makes the shortlist at $125k. **Glint Works** (R20) lists $145k but scores 46, so it shows **Low affinity**.
 
+![AZ · Business Automation Playbooks · AI Opportunity Finder](banner.svg)
+
+**[Download Interactive Demo](https://github.com/Zamora0427/ai-opportunity-finder/raw/refs/heads/main/demo.zip)** · Unzip and open `ai-opportunity-finder.html`. Choose **Quick tour** to jump to each control. The sample runs locally with fictional data.
+
 **[Download the playbook](https://github.com/Zamora0427/ai-opportunity-finder/archive/refs/heads/main.zip)** · Extract the ZIP and open `index.html` in a modern browser. No sign-in, server or API keys.
 
 ## Try it in two minutes
@@ -136,3 +140,12 @@ The suite checks the guide examples, scenario controls, eligibility, scores, eva
 Inspired by real-world opportunity research and qualification challenges, including uncertain salary information, duplicate listings and evidence-based review. All records and outcomes are illustrative. No customer data, employer code or production configuration is included.
 
 [Anthony Zamora’s portfolio](https://agency.zamoramarketing.com/marketing-portfolio#work) · [GitHub profile](https://github.com/Zamora0427)
+
+## Check the download
+
+In the full project folder, run `python -m unittest -v test_demo` with Python 3.10 or newer. It compares the single-file demo with the source and checks the tour links. After editing the included files, run `python test_demo.py --build` to refresh the ZIP. No dependencies or network connection are needed.
+
+## Related playbooks
+
+- [Compare two ways to handle incomplete evidence](https://github.com/Zamora0427/ai-sales-intelligence-engine) · AI Sales Intelligence
+- [See how a failed check can protect a report](https://github.com/Zamora0427/sql-marketing-attribution) · SQL Marketing Attribution
